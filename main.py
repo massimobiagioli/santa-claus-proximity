@@ -5,7 +5,7 @@ import uart_mp3
 from servo import Servo
 
 
-DISTANCE_THRESHOLD_CM = 20
+DISTANCE_THRESHOLD_CM = 80
 
 STATE_IDLE = 0
 STATE_DETECTED = 1
