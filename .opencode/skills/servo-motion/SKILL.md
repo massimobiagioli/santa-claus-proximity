@@ -29,7 +29,7 @@ The driver is `lib/servo.py`; the decision is ADR-009.
 | Pulse range | 500–2500 µs for 0–180° |
 | Rest angle | 90° (1.5 ms) |
 | Sweep range | 45°–135° |
-| Step | 1° every 40 ms, reversing at the limits |
+| Step | 1° every `SERVO_SWEEP_STEP_INTERVAL_MS` (60 ms in `main.py`), reversing at the limits |
 | Settle before detach | 500 ms |
 
 `GP16` maps to PWM slice 0; the UART pins `GP0`/`GP1` do not use PWM, so there is no
@@ -39,7 +39,8 @@ conflict. Changing the pin requires a new ADR.
 
 `main.py` never sleeps through the sweep. On entering `STATE_PLAYING` it calls
 `servo.start_sweep(now_ms)`; every loop iteration it calls `servo.update(now_ms)`, which
-advances at most one step when `ticks_diff` says 40 ms have passed. While playing the loop
+advances at most one step when `ticks_diff` says `SERVO_SWEEP_STEP_INTERVAL_MS` (set in
+`main.py`, default 60 ms) have passed. While playing the loop
 sleeps `PLAYING_SLEEP_DURATION_MS = 20`; while idle it sleeps `SLEEP_DURATION_MS = 300`.
 
 Do not replace this with a loop of `move_to_angle` + long `sleep_ms`: it would block the

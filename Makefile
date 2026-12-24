@@ -1,6 +1,8 @@
 PORT ?= auto
 
-MPREMOTE = mpremote connect $(PORT)
+MPREMOTE_BIN := $(if $(wildcard .venv/bin/mpremote),.venv/bin/mpremote,mpremote)
+
+MPREMOTE = $(MPREMOTE_BIN) connect $(PORT)
 
 .DEFAULT_GOAL := help
 

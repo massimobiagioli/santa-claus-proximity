@@ -24,7 +24,8 @@ signal is an input, so a 3.3V high level is acceptable for the SG90; power comes
 - **Resting position**: 90° (1.5 ms pulse), the central starting position.
 - **Sweep**: from 45° to 135°, 1° per step, one step every 40 ms, reversing direction at
   each limit. The sweep is non-blocking: the driver advances one step when
-  `ticks_diff(now_ms, last_step_ms) >= 40`.
+  `ticks_diff(now_ms, last_step_ms) >= 40`. *(The step interval became a tunable constant
+  set from `main.py` in ADR-011.)*
 - **Idle (no buzz)**: after the sweep ends the servo is driven back to 90°, held for
   `REST_SETTLE_MS = 500` ms so it physically settles, then the PWM is deinitialized.
   Without pulses the servo has no holding torque and does not buzz. The same rest

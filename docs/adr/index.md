@@ -16,6 +16,7 @@ Each decision has a dedicated file; this index is the only ADR reference cited i
 | [ADR-008](adr-008-echo-pin-5v-protection.md) | 5V protection on the ECHO pin | Accepted | 2025-10-12 |
 | [ADR-009](adr-009-servo-sweep-motion.md) | Servo sweep motion during playback | Accepted | 2026-11-28 |
 | [ADR-010](adr-010-docs-pdf-toolchain.md) | Host-side documentation toolchain | Accepted | 2026-11-28 |
+| [ADR-011](adr-011-slower-servo-sweep.md) | Slower servo sweep | Accepted | 2026-12-06 |
 
 ## Conventions
 

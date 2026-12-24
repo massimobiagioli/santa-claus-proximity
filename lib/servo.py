@@ -14,7 +14,7 @@ REST_ANGLE_DEG = 90
 SWEEP_MIN_ANGLE_DEG = 45
 SWEEP_MAX_ANGLE_DEG = 135
 SWEEP_STEP_DEG = 1
-SWEEP_STEP_INTERVAL_MS = 40
+SWEEP_STEP_INTERVAL_MS = 80
 
 REST_SETTLE_MS = 500
 
@@ -26,7 +26,7 @@ MODE_SWEEP = 1
 
 
 class Servo:
-    def __init__(self, pin):
+    def __init__(self, pin, sweep_step_interval_ms=SWEEP_STEP_INTERVAL_MS):
         self.pin_number = pin
         self.pwm = None
         self.mode = MODE_REST
@@ -34,6 +34,7 @@ class Servo:
         self.direction = DIRECTION_LEFT
         self.last_step_ms = 0
         self.rest_start_ms = 0
+        self.sweep_step_interval_ms = sweep_step_interval_ms
 
     def _attach(self):
         if self.pwm is None:
@@ -74,7 +75,7 @@ class Servo:
     def sweep_step(self, now_ms):
         if self.pwm is None or self.mode != MODE_SWEEP:
             return
-        if ticks_diff(now_ms, self.last_step_ms) < SWEEP_STEP_INTERVAL_MS:
+        if ticks_diff(now_ms, self.last_step_ms) < self.sweep_step_interval_ms:
             return
         self.last_step_ms = now_ms
         next_angle = self.angle + self.direction * SWEEP_STEP_DEG
