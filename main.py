@@ -23,7 +23,8 @@ ERR_TIMEOUT = -1.0
 PLAYBACK_DURATION_MS = 30000 
 MP3_DEFAULT_VOLUME = 15
 MP3_FOLDER = 1
-MP3_SONG = 1
+MP3_MIN_SONG = 1
+MP3_MAX_SONG = 3
 
 
 sonar = HCSR04(
@@ -49,6 +50,7 @@ def reset():
 def main():
     current_state = STATE_IDLE
     playback_start_time = 0
+    last_song = None
     
     while True:
         now_ms = time.ticks_ms()
@@ -65,8 +67,15 @@ def main():
                 print("WARNING: Timeout occurred !!!")
 
         elif current_state == STATE_DETECTED:
-            print("[Singing Jingle Bells Rock]")
-            uart_mp3.play_with_folder_and_filename(MP3_FOLDER, MP3_SONG)
+            if last_song is None:
+                song = MP3_MIN_SONG
+            else:
+                song = last_song + 1
+                if song > MP3_MAX_SONG:
+                    song = MP3_MIN_SONG
+            last_song = song
+            print(f"[Singing track {song}]")
+            uart_mp3.play_with_folder_and_filename(MP3_FOLDER, song)
             playback_start_time = time.ticks_ms()
             servo.start_sweep(playback_start_time)
             current_state = STATE_PLAYING

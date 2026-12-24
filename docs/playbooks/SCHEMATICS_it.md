@@ -16,7 +16,7 @@ Metti tutto sul tavolo. Controlla di avere ogni pezzo.
 | 2 | Breadboard | 1 | La piastra bianca con i buchi |
 | 3 | HC-SR04 | 1 | Sente quando qualcuno è vicino |
 | 4 | YX5300 | 1 | Legge la musica dalla SD |
-| 5 | microSD card | 1 | Contiene la canzone |
+| 5 | microSD card | 1 | Contiene le tre canzoni |
 | 6 | Speaker | 1 | Fa uscire la musica |
 | 7 | Servo SG90 | 1 | Muove Babbo Natale |
 | 8 | Resistenza 1k ohm | 1 | Protegge il Pico |
@@ -194,7 +194,7 @@ Se li colleghi dritti, la musica non parte.</p>
 
 1. Formatta la microSD in **FAT32**.
 2. Crea una cartella chiamata **01**.
-3. Copia dentro il file **001jbl.mp3** (lo trovi nella cartella `mp3` del progetto).
+3. Copia dentro i file **001jbl.mp3**, **002its.mp3** e **003let.mp3** (li trovi nella cartella `mp3` del progetto).
 4. Infila la SD nel YX5300.
 
 <div class="page-break"></div>
@@ -273,13 +273,14 @@ Prima di accendere, controlla ogni filo. Segui la tabella dall'alto verso il bas
 5. Copia il firmware sul Pico: `make flash`. Il Pico si riavvia: il servo va al centro e resta zitto.
 6. Apri i messaggi: `make logs`.
 7. Avvicina una mano al sensore a **meno di 10 cm**.
-8. Dovresti sentire la musica e vedere il servo muoversi.
+8. Dovresti sentire la canzone 001 e vedere il servo muoversi.
 9. Dopo circa 30 secondi la musica si ferma e il servo torna al centro.
+10. Ripeti la prova: le canzoni devono seguire l’ordine 1, 2, 3 e poi di nuovo 1.
 
 <div class="box tip">
 <h3>Cosa scrive il terminale</h3>
 <pre><code>***** Oh Oh Oh !!! Santa Claus is Coming to Town !!! *****
-[Singing Jingle Bells Rock]
+[Singing track N]
 Santa Claus is waiting outside...</code></pre>
 </div>
 
@@ -290,7 +291,7 @@ Santa Claus is waiting outside...</code></pre>
 | Momento | Cosa fa il programma |
 | --- | --- |
 | IDLE | Il sensore misura. Il servo è fermo al centro e non ronza. |
-| DETECTED | Qualcuno è vicino: parte la canzone. |
+| DETECTED | Qualcuno è vicino: parte la canzone successiva nella sequenza `001` → `002` → `003` → `001`. |
 | PLAYING | Il servo va a sinistra e a destra per 30 secondi. |
 | Ritorno | La musica si ferma, il servo torna al centro e tutto ricomincia. |
 
@@ -300,7 +301,7 @@ Santa Claus is waiting outside...</code></pre>
 | --- | --- |
 | Il terminale non mostra niente | Cavo USB dati, `main.py` copiato, `make flash` rifatto |
 | `mpremote` non si trova | `python3 -m pip install mpremote` |
-| La musica non parte | SD in FAT32, cartella `01`, file `001jbl.mp3`, RX e TX incrociati |
+| La musica non parte | SD in FAT32, cartella `01`, file `001jbl.mp3`, `002its.mp3` e `003let.mp3`, RX e TX incrociati |
 | Il sensore dà sempre errore | ECHO passa dalle resistenze, VCC a 5V, TRIG e ECHO non scambiati |
 | Il Pico si riavvia quando il servo parte | Servo su alimentatore 5V separato, GND in comune |
 | Il servo ronza da fermo | Aspetta 1 secondo: il firmware toglie il segnale. Se continua, rifai `make flash` |

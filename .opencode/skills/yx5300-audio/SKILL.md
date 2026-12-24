@@ -41,11 +41,12 @@ Frames are built as hex strings and sent with
 | Shuffle | `0x18` | — | `shuffle_play()` |
 | Single cycle | `0x19` | — | `set_single_cycle_play()` |
 
-## SD card structure (ADR-007)
+## SD card structure (ADR-007, ADR-014)
 
 - Folders numbered with two digits: `01` … `99`.
 - Tracks with a name starting with three digits: `001`, `002`, ... e.g. `001jbl.mp3`.
-- `MP3_FOLDER = 1`, `MP3_SONG = 1` → `01/001jbl.mp3`.
+- `MP3_FOLDER = 1`, `MP3_MIN_SONG = 1`, `MP3_MAX_SONG = 3` → tracks `001` through `003`
+  in folder `01`.
 
 Command `0x0F` selects folder and track; the track number corresponds to the leading
 three digits of the file.
@@ -57,7 +58,8 @@ reset()          # 0x0C
 set_volume(15)   # 0x06, volume 0–30
 ```
 
-On playback: `play_with_folder_and_filename(1, 1)`; on stop: `stop_play()`.
+On playback: select the next `song` in the sequential rotation defined in ADR-014, then
+call `play_with_folder_and_filename(MP3_FOLDER, song)`; on stop: `stop_play()`.
 
 ## Debug
 
@@ -74,4 +76,4 @@ On playback: `play_with_folder_and_filename(1, 1)`; on stop: `stop_play()`.
 - Keep frames as readable hex strings in the style of the file.
 - After playback, always send `stop_play()` to return to a known state.
 
-See also: ADR-003, ADR-007, `lib/uart_mp3.py`.
+See also: ADR-003, ADR-007, ADR-014, `lib/uart_mp3.py`.

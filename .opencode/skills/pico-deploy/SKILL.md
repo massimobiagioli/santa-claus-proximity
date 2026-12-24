@@ -61,11 +61,13 @@ On boot expect the banner:
 ## Functional test
 
 1. Bring an object within < 10 cm of the sensor.
-2. Expect `[Singing Jingle Bells Rock]` and the track to start.
+2. Expect `[Singing track N]`, with N from 1 to 3, and the selected track to start.
 3. During playback the servo sweeps slowly left and right (ADR-009).
 4. After ~30 s expect `Santa Claus is waiting outside...`, the servo back at 90° and a
    return to idle with no servo buzz.
-5. No exception or traceback on the monitor.
+5. Repeat detection and check the exact sequence `1 → 2 → 3 → 1`.
+6. Reboot and check that the sequence restarts from 1.
+7. No exception or traceback on the monitor.
 
 ## Common issues
 

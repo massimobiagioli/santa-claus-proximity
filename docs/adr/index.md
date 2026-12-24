@@ -17,6 +17,9 @@ Each decision has a dedicated file; this index is the only ADR reference cited i
 | [ADR-009](adr-009-servo-sweep-motion.md) | Servo sweep motion during playback | Accepted | 2026-11-28 |
 | [ADR-010](adr-010-docs-pdf-toolchain.md) | Host-side documentation toolchain | Accepted | 2026-11-28 |
 | [ADR-011](adr-011-slower-servo-sweep.md) | Slower servo sweep | Accepted | 2026-12-06 |
+| [ADR-012](adr-012-random-track-selection.md) | Random track selection | Superseded by ADR-014 | 2026-12-24 |
+| [ADR-013](adr-013-no-consecutive-track-repeats.md) | No consecutive track repeats | Superseded by ADR-014 | 2026-12-24 |
+| [ADR-014](adr-014-sequential-track-rotation.md) | Sequential track rotation | Accepted | 2026-12-24 |
 
 ## Conventions
 

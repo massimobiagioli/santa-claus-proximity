@@ -7,7 +7,7 @@ An **HC-SR04** ultrasonic sensor measures distance; when a person comes under th
 threshold (`DISTANCE_THRESHOLD_CM = 10`) the firmware plays an MP3 track through the
 **YX5300** module connected on **UART0**, and an **SG90-class servo** on `GP16` sweeps
 slowly during playback. It is a Christmas decoration: anyone who gets close hears
-"Jingle Bells Rock" start and sees Santa move.
+tracks in sequential rotation (`001` → `002` → `003` → `001`) and sees Santa move.
 
 The core of the firmware is a **finite state machine**: `STATE_IDLE -> STATE_DETECTED ->
 STATE_PLAYING -> STATE_IDLE` (`main.py`).
@@ -44,7 +44,9 @@ main.py              # entrypoint: setup, FSM, autostart on boot
 lib/hcsr04.py        # HC-SR04 driver (ultrasonic)
 lib/uart_mp3.py      # YX5300 command driver over UART
 lib/servo.py         # PWM servo driver (sweep during playback, quiet rest)
-mp3/001jbl.mp3       # sample audio track (copy to the SD card)
+mp3/001jbl.mp3       # sample audio track 001
+mp3/002its.mp3       # sample audio track 002
+mp3/003let.mp3       # sample audio track 003
 README.md            # wiring diagram and links
 docs/                # constitution, stack, principles, ADRs, features
 docs/playbooks/      # printable playbooks (Markdown source + generated PDF/SVG)
